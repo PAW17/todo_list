@@ -564,13 +564,16 @@
     if (input.value) doSearch(input.value);
   };
 
+  function removeMarks() {
+    el.querySelectorAll('mark.sh').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    el.normalize();
+  }
+
   window.closeSearch = function() {
     _searchActive = false;
     document.getElementById('search-overlay').style.display = 'none';
     _currentSearchTerm = '';
-    if (_searchCleanHtml[_activeTab] !== undefined) {
-      el.innerHTML = _searchCleanHtml[_activeTab];
-    }
+    removeMarks();
     _searchCleanHtml = {};
     document.querySelectorAll('.tab-match-badge').forEach(b => b.remove());
     document.getElementById('search-counter').textContent = '';
@@ -637,10 +640,8 @@
 
   window.doSearch = function(term) {
     _currentSearchTerm = term;
-    if (_searchCleanHtml[_activeTab] === undefined) {
-      _searchCleanHtml[_activeTab] = el.innerHTML;
-    }
-    el.innerHTML = _searchCleanHtml[_activeTab];
+    removeMarks();
+    _searchCleanHtml[_activeTab] = el.innerHTML;
     const counter = document.getElementById('search-counter');
     if (!term) {
       counter.textContent = '';
