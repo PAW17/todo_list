@@ -872,7 +872,9 @@
     const sidebar = document.querySelector('.sidebar');
     const btn = document.getElementById('sidebar-toggle');
     sidebar.classList.toggle('collapsed');
-    btn.textContent = sidebar.classList.contains('collapsed') ? '›' : '‹';
+    const collapsed = sidebar.classList.contains('collapsed');
+    btn.textContent = collapsed ? '›' : '‹';
+    localStorage.setItem('sidebar-collapsed', collapsed ? '1' : '0');
   }
 
   function toggleRightPanel() {
@@ -900,8 +902,13 @@
       document.querySelector('.config-bar').classList.add('visible');
       document.getElementById('config-toggle').classList.add('active');
     }
-    // Restore right panel visibility
-    if (localStorage.getItem('right-panel-collapsed') === '1') {
+    // Restore sidebar (collapsed by default)
+    if (localStorage.getItem('sidebar-collapsed') !== '0') {
+      document.querySelector('.sidebar').classList.add('collapsed');
+      document.getElementById('sidebar-toggle').textContent = '›';
+    }
+    // Restore right panel (collapsed by default)
+    if (localStorage.getItem('right-panel-collapsed') !== '0') {
       document.querySelector('.right-panel').classList.add('collapsed');
       document.querySelector('.workspace').classList.add('right-collapsed');
       document.getElementById('right-toggle').textContent = '‹';
